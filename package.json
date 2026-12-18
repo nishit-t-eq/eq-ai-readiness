@@ -1,0 +1,15 @@
+{
+  "name": "ai-vibe-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fun AI readiness quiz with Google Workspace sign-in and a Google Sheet backend.",
+  "scripts": {
+    "start": "npx serve public -l 8080",
+    "test": "node --test tests/unit.test.mjs tests/apps-script.test.cjs tests/otp.test.mjs",
+    "test:e2e": "node tests/e2e.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module"
+}

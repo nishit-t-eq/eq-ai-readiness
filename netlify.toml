@@ -1,0 +1,24 @@
+# Netlify settings. The site is plain HTML, CSS and JavaScript, so there is no build step.
+[build]
+  publish = "public"
+
+# The email code sender (netlify/functions/otp.mjs), served at /api/otp.
+# It stays switched off until BREVO_API_KEY and OTP_FROM_EMAIL are set (see README.md).
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Lets the Google sign-in popup talk back to the page.
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    # Always fetch the latest questions and settings after you redeploy.
+    Cache-Control = "no-cache"

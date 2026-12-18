@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AI Vibe Check</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="grid"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="logo">🤖</span> <span id="brand-title">AI Vibe Check</span></div>
+    <div class="who" id="who"></div>
+  </header>
+
+  <div class="progress-wrap" id="progress-wrap" hidden>
+    <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-meta"><span id="progress-section"></span><span id="progress-count"></span></div>
+  </div>
+
+  <main id="app" class="app" aria-live="polite">
+    <section class="card center">
+      <div class="spinner"></div>
+      <p class="muted">Warming up the robots…</p>
+    </section>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <noscript><p class="noscript">Please turn on JavaScript to take the AI Vibe Check.</p></noscript>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
