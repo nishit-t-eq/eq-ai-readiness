@@ -3,7 +3,7 @@ import { SECTIONS, ROLE_TRACKS, visibleQuestions, trackForRole, TRACK_NAMES, que
 import { computeResult, validateAnswer, cleanAnswers, answersForSheet, firstProblem, WEIGHTS, promptStars, PROMPT_MIN, FOLLOWUP_MIN } from "./scoring.js";
 import { orderQuestions, orderOptions, orderCards, newSeed } from "./shuffle.js";
 
-const VERSION = "3.1.0";
+const VERSION = "3.1.1";
 const CFG = Object.assign(
   {
     ALLOWED_DOMAIN: "",
@@ -997,15 +997,24 @@ function renderResult(result) {
 function animateNumber(target) {
   const ring = document.getElementById("ring");
   const num = document.getElementById("score-num");
+  // Read one clock only. The frame time a browser passes to requestAnimationFrame
+  // can run far behind performance.now(), which froze the score at 0 (or showed
+  // big negative numbers before the clamp).
   const start = performance.now();
-  (function tick(now) {
-    // Clamp both ends: some browsers pass a frame time a little earlier than "start".
-    const t = Math.min(1, Math.max(0, (now - start) / 1200));
+  const finish = () => {
+    num.textContent = target;
+    ring.style.setProperty("--p", target);
+  };
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+  (function tick() {
+    const t = Math.min(1, Math.max(0, (performance.now() - start) / 1200));
     const v = Math.round(target * (1 - Math.pow(1 - t, 3)));
     num.textContent = v;
     ring.style.setProperty("--p", v);
     if (t < 1) requestAnimationFrame(tick);
-  })(start);
+  })();
+  // Safety net: if frames stall (hidden tab, slow device), still show the real score.
+  setTimeout(finish, 1600);
 }
 
 function confetti() {
